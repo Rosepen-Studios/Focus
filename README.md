@@ -12,20 +12,32 @@
 The Focus plugin allows you to track how much time you spend working and then distribute it among projects, to keep organized. Along side that, you can set goals and challenge yourself to keep working.
 
 # What's Tasker?
-Tasker is a plugin powered productivity platform, where you shape your unique productivity workflow by installing plugins you find useful. This is one of those plugins and even if you can't find the perfect plugin, we have developer tools and documentation available, to get you started in creating your own plugins, with minimal experience needed. Get started with Tasker [here](https://github.com/Firepixel85/Tasker-Labs)
+Tasker is a plugin powered productivity platform, where you shape your unique productivity workflow by installing plugins you find useful. This is one of those plugins and even if you can't find the perfect plugin, we have developer tools and documentation available, to get you started in creating your own plugins, with minimal experience needed. Get started with Tasker [here](https://try-tasker.github.io)
 
 # Installation & Requirements
 
 ### Requirements
-The only thing you need to download this plugin is an internet connection and Tasker 2.0 installed on your computer. You can download Tasker [here](https://github.com/Firepixel85/Tasker-Labs/releases/latest)
+The only thing you need to download this plugin is an internet connection and Tasker 2.0 installed on your computer. You can download Tasker [here](https://try-tasker.github.io)
 
 ### Installation
-1. Go to the [latest release](https://github.com/Rosepen-Studios/Focus/releases/latest) and download for the assets a file named <code>plugin.zip</code> (or click [here](https://github.com/Rosepen-Studios/Focus/releases/download/0.2_1.0/plugin.zip))
-2. Open Tasker and go to the plugins view (<code>⌘P</code> or click the puzzle icon on the bottom-left)
-3. Open the plugin folder (<code>⌘⇧O</code> or click the folder icon on the bottom-right)
-4. Extract the zip file you downloaded and place it's contents (<code>Focus</code>) inside the <code>plugins</code> folder you opened on step 3
-5. Go back to Tasker and refresh the plugins view (<code>⌘⇧R</code> or click on the circling arrows icon on the bottom-right)
+
+Quick Install:
+1. Open Tasker
+2. Go the the Plugin View (<code>⌘P</code> or click the puzzle icon on the bottom-left)
+3. Make sure you are in the Explore view (<code>⌘1</code> or click Explore on the top-center)
+4. Find the "Focus" plugin and click "Install"
+5. After the plugin gets installed switch to the Installed View (<code>⌘2</code> or click Installed on the top-center)
 6. On the left side of your screen, under "Disabled" you should see a plugin named "Focus". Click on the plugin's toggle to enable it
+
+Manual Install:
+1. From the assets below, download the file named <code>plugin.zip</code> 
+2. Open Tasker and go to the plugins view (<code>⌘P</code> or click the puzzle icon on the bottom-left)
+3. Switch to the Installed section (<code>⌘2</code> or click Installed on the top-center)
+4. Go to the plugins view (<code>⌘P</code> or click the puzzle icon on the bottom-left)
+5. Open the plugin folder (<code>⌘⇧O</code> or click the folder icon on the bottom-right)
+6. Extract the zip file you downloaded and place it's contents (<code>Focus</code>) inside the <code>plugins</code> folder you opened on step 3
+7. Go back to Tasker and refresh the plugins view (<code>⌘⇧R</code> or click on the circling arrows icon on the bottom-right)
+8. On the left side of your screen, under "Disabled" you should see a plugin named "Focus". Click on the plugin's toggle to enable it
 
 ### Troubleshooting 
 If the plugin didn't appear when clicking refresh:
@@ -35,7 +47,7 @@ Follow the guide based on what the error says:
 
 - <code>Couldn't load [plugin name] because it is not compatible with the current API version</code>: You most likely have the wrong version of Tasker installed
 To fix:
-1. Go to the release page you downloaded the plugin from (if you followed the guide the page is [here](https://github.com/Rosepen-Studios/Focus/releases/latest))
+1. Go to the release page you downloaded the plugin from (if you followed this guide the page is [here](https://github.com/Rosepen-Studios/Focus/releases/latest))
 2. At the top it should say which versions of the Tasker API the plugin is compatible with
 3. Open Tasker and go to the settings (<code>⌘,</code> or click the gear icon at the bottom-left)
 4. Click on <code>About</code> and find the field that says <code>API version</code>
@@ -59,7 +71,7 @@ All plugins using the Tasker plugin API are subject to the rules set by Tasker's
 <br>
 <div align="center">
 
-[License](https://github.com/Firepixel85/Tasker-Labs/blob/main/LICENSE.md) | [Terms of Use](https://github.com/Firepixel85/Tasker-Labs/blob/main/Terms%20of%20Use.md) | [Privacy Policy](https://github.com/Firepixel85/Tasker-Labs/blob/main/Privacy%20Policy.md)
+[License](https://try-tasker.github.io/legal/license.html) | [Terms of Use](https://try-tasker.github.io/legal/terms-of-use.html) | [Privacy Policy](https://try-tasker.github.io/legal/privacy-policy.html)
 
 <br>
 <div align="center">
