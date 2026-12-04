@@ -66,7 +66,7 @@ To fix:
 <img width="1248" height="870" alt="Screenshot 2026-08-23 at 3 40 02 PM" src="https://github.com/user-attachments/assets/98a86ff9-5c91-4ba1-9a8a-1fa5e77c922a" />
 
 # Legal
-All plugins using the Tasker plugin API are subject to the rules set by Tasker's [Terms of Use](https://github.com/Firepixel85/Tasker-Labs/blob/main/Terms%20of%20Use.md). This specific plugin also uses the same [License](https://github.com/Firepixel85/Tasker-Labs/blob/main/LICENSE.md) as Tasker to govern the use of it's code.
+All plugins using the Tasker plugin API are subject to the rules set by Tasker's [Terms of Use](https://try-tasker.github.io/legal/terms-of-use.html). This specific plugin also uses the same [License](https://try-tasker.github.io/legal/license.html) as Tasker to govern the use of it's code.
 
 <br>
 <div align="center">
