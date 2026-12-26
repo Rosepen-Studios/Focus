@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://clgac2ccvxgcp"]
 
-[ext_resource type="Script" uid="uid://c2p2esi13p777" path="res://DeveloperPlugins/Focus/Scenes/Event.gd" id="1_k07gs"]
-[ext_resource type="PackedScene" uid="uid://cpa268pl5g27a" path="res://addons/RoseGarden/components/Container/RGContainer.tscn" id="1_wylj5"]
-[ext_resource type="PackedScene" uid="uid://1nk7n70h8a72" path="res://addons/RoseGarden/components/ProgressBar/RGProgressBar.tscn" id="3_0tyy3"]
-[ext_resource type="PackedScene" uid="uid://cmdymajcng2jt" path="res://addons/RoseGarden/components/Text/RGText.tscn" id="5_rt2iq"]
-[ext_resource type="PackedScene" uid="uid://bb73lbvti8wp6" path="res://addons/RoseGarden/components/Button/RGButton.tscn" id="7_1v8sv"]
-[ext_resource type="Texture2D" uid="uid://71w0fh5teeqq" path="res://Icons/CheckCircle.svg" id="10_0tyy3"]
+[ext_resource type="Script" uid="uid://c2p2esi13p777" path="res://Plugins/Focus/Scenes/Event.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cpa268pl5g27a" path="res://addons/RoseGarden/components/Container/RGContainer.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://1nk7n70h8a72" path="res://addons/RoseGarden/components/ProgressBar/RGProgressBar.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://cmdymajcng2jt" path="res://addons/RoseGarden/components/Text/RGText.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bb73lbvti8wp6" path="res://addons/RoseGarden/components/Button/RGButton.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://71w0fh5teeqq" path="res://Icons/CheckCircle.svg" id="6"]
 
 [node name="Event" type="Control" unique_id=901116723]
 custom_minimum_size = Vector2(448, 172)
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_k07gs")
+script = ExtResource("1")
 
-[node name="RGContainer" parent="." unique_id=535912435 instance=ExtResource("1_wylj5")]
+[node name="RGContainer" parent="." unique_id=535912435 instance=ExtResource("2")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,7 +43,7 @@ theme_override_constants/separation = 16
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 
-[node name="ProgressBar" parent="RGContainer/Content/VBoxContainer/Control" unique_id=1750477034 instance=ExtResource("3_0tyy3")]
+[node name="ProgressBar" parent="RGContainer/Content/VBoxContainer/Control" unique_id=1750477034 instance=ExtResource("3")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,7 +63,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 16
 
-[node name="ProgressText" parent="RGContainer/Content/VBoxContainer/Control/MarginContainer" unique_id=85953319 instance=ExtResource("5_rt2iq")]
+[node name="ProgressText" parent="RGContainer/Content/VBoxContainer/Control/MarginContainer" unique_id=85953319 instance=ExtResource("4")]
 custom_minimum_size = Vector2(52, 28)
 layout_mode = 2
 text = "00:00"
@@ -75,25 +75,17 @@ vertical_alignment = "Center"
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="PauseUnpause" parent="RGContainer/Content/VBoxContainer/HBoxContainer" unique_id=1426858299 instance=ExtResource("7_1v8sv")]
-custom_minimum_size = Vector2(194, 60)
+[node name="PauseUnpause" parent="RGContainer/Content/VBoxContainer/HBoxContainer" unique_id=1426858299 instance=ExtResource("5")]
+custom_minimum_size = Vector2(186, 60)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Pause"
-show_tooltip = true
-tooltip_display_text = "Pause session"
-show_keybind = true
-keybind_text = "⌘⇧P"
 
-[node name="StartStop" parent="RGContainer/Content/VBoxContainer/HBoxContainer" unique_id=21703664 instance=ExtResource("7_1v8sv")]
-custom_minimum_size = Vector2(188, 60)
+[node name="StartStop" parent="RGContainer/Content/VBoxContainer/HBoxContainer" unique_id=21703664 instance=ExtResource("5")]
+custom_minimum_size = Vector2(180, 60)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Done"
-show_tooltip = true
-tooltip_display_text = "Stop session"
-show_keybind = true
-keybind_text = "⌘⏎"
 
 [node name="Celebration" type="CenterContainer" parent="RGContainer" unique_id=1679679345]
 visible = false
@@ -116,10 +108,10 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="RGContainer/Celebration/HBoxContainer/HBoxContainer" unique_id=194865094]
 layout_mode = 2
-texture = ExtResource("10_0tyy3")
+texture = ExtResource("6")
 stretch_mode = 2
 
-[node name="RGText" parent="RGContainer/Celebration/HBoxContainer" unique_id=1795713214 instance=ExtResource("5_rt2iq")]
+[node name="RGText" parent="RGContainer/Celebration/HBoxContainer" unique_id=1795713214 instance=ExtResource("4")]
 custom_minimum_size = Vector2(242, 28)
 layout_mode = 2
 text = "Session logged, good job!"

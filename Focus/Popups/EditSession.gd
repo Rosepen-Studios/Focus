@@ -1,43 +1,46 @@
 extends Control
 
-@onready var name_field: RGTextField = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer/NameField
-@onready var project_menu: RGDropDown = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer2/ProjectMenu
-@onready var error: RGText = $RGContainer/MarginContainer/VBoxContainer/Error
-@onready var edit: RGButton = $RGContainer/MarginContainer/VBoxContainer/HBoxContainer/Edit
+@onready var name_field: RGTextField = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer / NameField
+@onready var chars: RGText = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer / MarginContainer / HBoxContainer / Chars
+@onready var project_menu: RGDropDown = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer2 / ProjectMenu
+@onready var error: RGText = $RGContainer / MarginContainer / VBoxContainer / Error
+@onready var edit: RGButton = $RGContainer / MarginContainer / VBoxContainer / HBoxContainer / Edit
 
-@onready var hrs_field: RGTextField = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer/Hrs/Hours/HrsField
-@onready var hrs_down: RGButton = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer/Hrs/Hours2/HrsDown
-@onready var hrs_up: RGButton = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer/Hrs/Hours2/HrsUp
+@onready var hrs_field: RGTextField = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer3 / HBoxContainer / Hrs / Hours / HrsField
+@onready var hrs_down: RGButton = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer3 / HBoxContainer / Hrs / Hours2 / HrsDown
+@onready var hrs_up: RGButton = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer3 / HBoxContainer / Hrs / Hours2 / HrsUp
 
-@onready var min_field: RGTextField = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer/Min/HBoxContainer/MinField
-@onready var min_down: RGButton = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer/Min/HBoxContainer2/MinDown
-@onready var min_up: RGButton = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer/Min/HBoxContainer2/MinUp
+@onready var min_field: RGTextField = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer3 / HBoxContainer / Min / HBoxContainer / MinField
+@onready var min_down: RGButton = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer3 / HBoxContainer / Min / HBoxContainer2 / MinDown
+@onready var min_up: RGButton = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer3 / HBoxContainer / Min / HBoxContainer2 / MinUp
 
-@onready var sec_field: RGTextField = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer/Sec/HBoxContainer/SecField
-@onready var sec_down: RGButton = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer/Sec/HBoxContainer2/SecDown
-@onready var sec_up: RGButton = $RGContainer/MarginContainer/VBoxContainer/VBoxContainer3/HBoxContainer/Sec/HBoxContainer2/SecUp
+@onready var sec_field: RGTextField = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer3 / HBoxContainer / Sec / HBoxContainer / SecField
+@onready var sec_down: RGButton = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer3 / HBoxContainer / Sec / HBoxContainer2 / SecDown
+@onready var sec_up: RGButton = $RGContainer / MarginContainer / VBoxContainer / VBoxContainer3 / HBoxContainer / Sec / HBoxContainer2 / SecUp
 
-var session:FocusSession
-var time_tracked_hrs:int
-var time_tracked_min:int
-var time_tracked_sec:int
+var session: FocusSession
+var time_tracked_hrs: int
+var time_tracked_min: int
+var time_tracked_sec: int
 
-func _ready() -> void:
+func _ready() -> void :
 	edit.set_color(Settings.get_option_value("core.appearance/accent_color"))
 	project_menu.canvas_layer_index = 3
 	for project in Sidebar.get_tab("com.rosepen.focus").projects:
-		project_menu.add_item(project,Sidebar.get_tab("com.rosepen.focus").project_ids[project])
+		project_menu.add_item(project, Sidebar.get_tab("com.rosepen.focus").project_ids[project])
+	name_field.edit()
 
-func setup(new_session:FocusSession):
+func setup(new_session: FocusSession):
 	session = new_session
 	name_field.set_text(session.display_name)
 	project_menu.select(Sidebar.get_tab("com.rosepen.focus").project_ids[session.get_project().display_name])
+	name_field.edit()
 	@warning_ignore("integer_division")
-	time_tracked_hrs = floor(session.tracked_time/3600)
+	time_tracked_hrs = floor(session.tracked_time / 3600)
 	@warning_ignore("integer_division")
-	time_tracked_min = floor((session.tracked_time%3600)/60)
+	time_tracked_min = floor((session.tracked_time % 3600) / 60)
 	@warning_ignore("integer_division")
-	time_tracked_sec = session.tracked_time%60
+	time_tracked_sec = session.tracked_time % 60
 	name_field.placeholder_text = session.display_name
 
 	if time_tracked_hrs == 0:
@@ -56,26 +59,35 @@ func setup(new_session:FocusSession):
 	_update_values()
 
 
-func _update_values() -> void:
-	hrs_field.set_text(str(time_tracked_hrs)+"h")
-	min_field.set_text(str(time_tracked_min)+"m")
-	sec_field.set_text(str(time_tracked_sec)+"s")
+func _update_values() -> void :
+	hrs_field.set_text(str(time_tracked_hrs) + "h")
+	min_field.set_text(str(time_tracked_min) + "m")
+	sec_field.set_text(str(time_tracked_sec) + "s")
 
-func _on_cancel_pressed() -> void:
+func _on_cancel_pressed() -> void :
+	project_menu.close()
 	Popups.clear_popup()
 
-func _on_edit_pressed() -> void:
+func _on_edit_pressed() -> void :
 	if name_is_empty():
 		error.set_text("Session name cannot be empty.")
-		error.modulate =  Color(1,1,1,1)
+		error.modulate = Color(1, 1, 1, 1)
+		name_field.incorrect = true
+		name_field.edit()
+		return
+	if name_field.get_text().length() > 22:
+		error.set_text("Session name must be less than 23 characters")
+		error.modulate = Color(1, 1, 1, 1)
+		chars.set_text("(%s/22)" % name_field.get_text().length())
+		chars.show()
 		name_field.incorrect = true
 		name_field.edit()
 		return
 	if project_menu.get_selected_item() != session.get_project().display_name:
 		session.change_project(Sidebar.get_tab("com.rosepen.focus").projects[project_menu.get_selected_item()])
-	var time_delta := time_tracked_hrs*3600 + time_tracked_min*60 + time_tracked_sec - session.tracked_time
+	var time_delta: = time_tracked_hrs * 3600 + time_tracked_min * 60 + time_tracked_sec - session.tracked_time
 	if time_delta < 0:
-		session.remove_time(-time_delta)
+		session.remove_time( - time_delta)
 	elif time_delta > 0:
 		session.add_time(time_delta)
 	session.set_display_name(name_field.get_text())
@@ -83,9 +95,9 @@ func _on_edit_pressed() -> void:
 	Popups.clear_popup()
 
 
-func _on_hrs_down_pressed() -> void:
+func _on_hrs_down_pressed() -> void :
 	hrs_up.disabled = false
-	var step_value := 1
+	var step_value: = 1
 	if Input.is_key_pressed(KEY_SHIFT):
 		step_value = 5
 	if time_tracked_hrs - step_value < 0:
@@ -95,9 +107,9 @@ func _on_hrs_down_pressed() -> void:
 		hrs_down.disabled = true
 	_update_values()
 
-func _on_hrs_up_pressed() -> void:
+func _on_hrs_up_pressed() -> void :
 	hrs_down.disabled = false
-	var step_value := 1
+	var step_value: = 1
 	if Input.is_key_pressed(KEY_SHIFT):
 		step_value = 5
 	if time_tracked_hrs + step_value > 23:
@@ -107,9 +119,9 @@ func _on_hrs_up_pressed() -> void:
 		hrs_up.disabled = true
 	_update_values()
 
-func _on_min_down_pressed() -> void:
+func _on_min_down_pressed() -> void :
 	min_up.disabled = false
-	var step_value := 1
+	var step_value: = 1
 	if Input.is_key_pressed(KEY_SHIFT):
 		step_value = 5
 	if time_tracked_min - step_value < 0:
@@ -119,9 +131,9 @@ func _on_min_down_pressed() -> void:
 		min_down.disabled = true
 	_update_values()
 
-func _on_min_up_pressed() -> void:
+func _on_min_up_pressed() -> void :
 	min_down.disabled = false
-	var step_value := 1
+	var step_value: = 1
 	if Input.is_key_pressed(KEY_SHIFT):
 		step_value = 5
 	if time_tracked_min + step_value > 59:
@@ -131,9 +143,9 @@ func _on_min_up_pressed() -> void:
 		min_up.disabled = true
 	_update_values()
 
-func _on_sec_down_pressed() -> void:
+func _on_sec_down_pressed() -> void :
 	sec_up.disabled = false
-	var step_value := 1
+	var step_value: = 1
 	if Input.is_key_pressed(KEY_SHIFT):
 		step_value = 5
 	if time_tracked_sec - step_value < 0:
@@ -143,9 +155,9 @@ func _on_sec_down_pressed() -> void:
 		sec_down.disabled = true
 	_update_values()
 
-func _on_sec_up_pressed() -> void:
+func _on_sec_up_pressed() -> void :
 	sec_down.disabled = false
-	var step_value := 1
+	var step_value: = 1
 	if Input.is_key_pressed(KEY_SHIFT):
 		step_value = 5
 	if time_tracked_sec + step_value > 59:
@@ -163,6 +175,14 @@ func name_is_empty():
 			return false
 	return true
 
-func _on_name_field_text_changed(_new_text: String) -> void:
+func _on_name_field_text_changed(_new_text: String) -> void :
+	if name_field.get_text().length() > 22:
+		chars.set_text("(%s/22)" % name_field.get_text().length())
+		return
+	chars.hide()
 	name_field.incorrect = false
-	error.modulate = Color(1,1,1,0)
+	error.modulate = Color(1, 1, 1, 0)
+
+func _process(_delta: float) -> void :
+	if Input.is_action_just_pressed("ui_confirm"):
+		edit.press()

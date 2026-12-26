@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://dyqpo4lq6qadn"]
 
-[ext_resource type="Script" uid="uid://ctricb8kpegfw" path="res://DeveloperPlugins/Focus/Focus.gd" id="1_0o373"]
-[ext_resource type="PackedScene" uid="uid://cpa268pl5g27a" path="res://addons/RoseGarden/components/Container/RGContainer.tscn" id="1_rkk04"]
-[ext_resource type="PackedScene" uid="uid://c247fa4u6vknm" path="res://addons/RoseGarden/components/SegmentControl/RGSegmentControl.tscn" id="3_pcy85"]
-[ext_resource type="FontFile" uid="uid://7tm1thl2r4lb" path="res://CustomThemes/fonts/SFMonoLight.otf" id="4_pcy85"]
-[ext_resource type="PackedScene" uid="uid://c8014ryhcbbsw" path="res://addons/RoseGarden/components/DonutGraph/RGDonutGraph.tscn" id="5_erm8j"]
-[ext_resource type="Texture2D" uid="uid://c8rw5kof3hxry" path="res://Icons/Sliders.svg" id="5_kgdfp"]
-[ext_resource type="PackedScene" uid="uid://5e0n7poog6ky" path="res://addons/RoseGarden/components/DropDown/RGDropDown.tscn" id="5_xbl6g"]
-[ext_resource type="PackedScene" uid="uid://bb73lbvti8wp6" path="res://addons/RoseGarden/components/Button/RGButton.tscn" id="7_kfoae"]
-[ext_resource type="PackedScene" uid="uid://bp6xjbn7s7ofy" path="res://DeveloperPlugins/Focus/Scenes/Session/SessionsColumb.tscn" id="9_0x2a1"]
-[ext_resource type="PackedScene" uid="uid://1nk7n70h8a72" path="res://addons/RoseGarden/components/ProgressBar/RGProgressBar.tscn" id="10_f2hkj"]
-[ext_resource type="PackedScene" uid="uid://jnrvnc4sa8ht" path="res://DeveloperPlugins/Focus/Scenes/Project/ProjectsColumb.tscn" id="10_kfoae"]
+[ext_resource type="Script" uid="uid://ctricb8kpegfw" path="res://Plugins/Focus/Focus.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cpa268pl5g27a" path="res://addons/RoseGarden/components/Container/RGContainer.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://bb73lbvti8wp6" path="res://addons/RoseGarden/components/Button/RGButton.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://c8rw5kof3hxry" path="res://Icons/Sliders.svg" id="4"]
+[ext_resource type="PackedScene" uid="uid://c247fa4u6vknm" path="res://addons/RoseGarden/components/SegmentControl/RGSegmentControl.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://5e0n7poog6ky" path="res://addons/RoseGarden/components/DropDown/RGDropDown.tscn" id="6"]
+[ext_resource type="FontFile" uid="uid://7tm1thl2r4lb" path="res://CustomThemes/fonts/SFMonoLight.otf" id="7"]
+[ext_resource type="PackedScene" uid="uid://c8014ryhcbbsw" path="res://addons/RoseGarden/components/DonutGraph/RGDonutGraph.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://1nk7n70h8a72" path="res://addons/RoseGarden/components/ProgressBar/RGProgressBar.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://bp6xjbn7s7ofy" path="res://Plugins/Focus/Scenes/Session/SessionsColumb.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://jnrvnc4sa8ht" path="res://Plugins/Focus/Scenes/Project/ProjectsColumb.tscn" id="11"]
 
 [node name="Focus" type="Control" unique_id=88678720]
 layout_mode = 3
@@ -19,7 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_0o373")
+script = ExtResource("1")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1168091728]
 layout_mode = 1
@@ -48,7 +48,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 32
 
-[node name="ControlsContainer" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer" unique_id=535912435 instance=ExtResource("1_rkk04")]
+[node name="ControlsContainer" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer" unique_id=535912435 instance=ExtResource("2")]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 padding = "16"
@@ -69,15 +69,17 @@ theme_override_constants/margin_bottom = 18
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/ControlsContainer/MarginContainer" unique_id=1782909051]
 layout_mode = 2
 
-[node name="SetGoal" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/ControlsContainer/MarginContainer/HBoxContainer" unique_id=1426858299 instance=ExtResource("7_kfoae")]
+[node name="SetGoal" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/ControlsContainer/MarginContainer/HBoxContainer" unique_id=1426858299 instance=ExtResource("3")]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 text = ""
-icon = ExtResource("5_kgdfp")
+icon = ExtResource("4")
 show_tooltip = true
 tooltip_display_text = "Set daily goal"
+show_keybind = true
+keybind_text = "⌘⇧S"
 
-[node name="PeriodSelector" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/ControlsContainer/MarginContainer/HBoxContainer" unique_id=973767052 instance=ExtResource("3_pcy85")]
+[node name="PeriodSelector" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/ControlsContainer/MarginContainer/HBoxContainer" unique_id=973767052 instance=ExtResource("5")]
 visible = false
 layout_mode = 2
 
@@ -85,10 +87,10 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ProjectSelector" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/ControlsContainer/MarginContainer/HBoxContainer" unique_id=1673271566 instance=ExtResource("5_xbl6g")]
+[node name="ProjectSelector" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/ControlsContainer/MarginContainer/HBoxContainer" unique_id=1673271566 instance=ExtResource("6")]
 layout_mode = 2
 
-[node name="TotalTimeContainer" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer" unique_id=1049019630 instance=ExtResource("1_rkk04")]
+[node name="TotalTimeContainer" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer" unique_id=1049019630 instance=ExtResource("2")]
 custom_minimum_size = Vector2(0, 176)
 layout_mode = 2
 padding = "16"
@@ -113,14 +115,14 @@ theme_override_constants/separation = 0
 [node name="Hours" type="Label" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/TotalTimeContainer/CenterContainer/HBoxContainer/VBoxContainer" unique_id=1329336243]
 custom_minimum_size = Vector2(59, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_pcy85")
+theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 48
 text = "00"
 
 [node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/TotalTimeContainer/CenterContainer/HBoxContainer/VBoxContainer" unique_id=1224903386]
 modulate = Color(0.6745098, 0.6745098, 0.6745098, 1)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_pcy85")
+theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 24
 text = "hrs"
 horizontal_alignment = 1
@@ -128,7 +130,7 @@ horizontal_alignment = 1
 [node name="Dot" type="Label" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/TotalTimeContainer/CenterContainer/HBoxContainer" unique_id=1742279541]
 custom_minimum_size = Vector2(0, 101)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_pcy85")
+theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 48
 text = ":"
 
@@ -139,14 +141,14 @@ theme_override_constants/separation = 0
 [node name="Minutes" type="Label" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/TotalTimeContainer/CenterContainer/HBoxContainer/VBoxContainer2" unique_id=442802230]
 custom_minimum_size = Vector2(59, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_pcy85")
+theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 48
 text = "00"
 
 [node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/TotalTimeContainer/CenterContainer/HBoxContainer/VBoxContainer2" unique_id=365341357]
 modulate = Color(0.6745098, 0.6745098, 0.6745098, 1)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_pcy85")
+theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 24
 text = "min"
 horizontal_alignment = 1
@@ -154,7 +156,7 @@ horizontal_alignment = 1
 [node name="Dot2" type="Label" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/TotalTimeContainer/CenterContainer/HBoxContainer" unique_id=1252206457]
 custom_minimum_size = Vector2(0, 101)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_pcy85")
+theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 48
 text = ":"
 
@@ -165,19 +167,19 @@ theme_override_constants/separation = 0
 [node name="Seconds" type="Label" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/TotalTimeContainer/CenterContainer/HBoxContainer/VBoxContainer3" unique_id=1899344944]
 custom_minimum_size = Vector2(59, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_pcy85")
+theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 48
 text = "00"
 
 [node name="Label2" type="Label" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/TotalTimeContainer/CenterContainer/HBoxContainer/VBoxContainer3" unique_id=1224652250]
 modulate = Color(0.6745098, 0.6745098, 0.6745098, 1)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4_pcy85")
+theme_override_fonts/font = ExtResource("7")
 theme_override_font_sizes/font_size = 24
 text = "sec"
 horizontal_alignment = 1
 
-[node name="SessionControlsContainer" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer" unique_id=10935202 instance=ExtResource("1_rkk04")]
+[node name="SessionControlsContainer" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer" unique_id=10935202 instance=ExtResource("2")]
 layout_mode = 2
 size_flags_vertical = 3
 padding = "16"
@@ -195,7 +197,7 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="GoalProgress" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainer/CenterContainer/VBoxContainer" unique_id=1144614823 instance=ExtResource("5_erm8j")]
+[node name="GoalProgress" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainer/CenterContainer/VBoxContainer" unique_id=1144614823 instance=ExtResource("8")]
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainer/CenterContainer/VBoxContainer" unique_id=687528405]
@@ -203,9 +205,9 @@ layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="PauseUnpauseSession" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1174745310 instance=ExtResource("7_kfoae")]
+[node name="PauseUnpauseSession" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1174745310 instance=ExtResource("3")]
 visible = false
-custom_minimum_size = Vector2(194, 60)
+custom_minimum_size = Vector2(186, 60)
 layout_mode = 2
 text = "Pause"
 show_tooltip = true
@@ -213,11 +215,11 @@ tooltip_display_text = "Pause session"
 show_keybind = true
 keybind_text = "⌘⇧P"
 
-[node name="ProjectSelect" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=921161848 instance=ExtResource("5_xbl6g")]
+[node name="ProjectSelect" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=921161848 instance=ExtResource("6")]
 layout_mode = 2
 
-[node name="StartStopSession" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1008917611 instance=ExtResource("7_kfoae")]
-custom_minimum_size = Vector2(192, 60)
+[node name="StartStopSession" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1008917611 instance=ExtResource("3")]
+custom_minimum_size = Vector2(184, 60)
 layout_mode = 2
 color = "Purple"
 text = "Focus"
@@ -226,7 +228,7 @@ tooltip_display_text = "Start session"
 show_keybind = true
 keybind_text = "⌘⏎"
 
-[node name="SessionControlsContainerSmall" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer" unique_id=600086148 instance=ExtResource("1_rkk04")]
+[node name="SessionControlsContainerSmall" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer" unique_id=600086148 instance=ExtResource("2")]
 visible = false
 custom_minimum_size = Vector2(0, 172)
 layout_mode = 2
@@ -249,7 +251,7 @@ theme_override_constants/margin_bottom = 18
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="GoalProgress" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainerSmall/MarginContainer/VBoxContainer" unique_id=1750477034 instance=ExtResource("10_f2hkj")]
+[node name="GoalProgress" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainerSmall/MarginContainer/VBoxContainer" unique_id=1750477034 instance=ExtResource("9")]
 layout_mode = 2
 color = "Purple"
 
@@ -257,9 +259,9 @@ color = "Purple"
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="PauseUnpauseSession" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainerSmall/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1622470203 instance=ExtResource("7_kfoae")]
+[node name="PauseUnpauseSession" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainerSmall/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1622470203 instance=ExtResource("3")]
 visible = false
-custom_minimum_size = Vector2(194, 60)
+custom_minimum_size = Vector2(186, 60)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Pause"
@@ -268,12 +270,12 @@ tooltip_display_text = "Pause session"
 show_keybind = true
 keybind_text = "⌘⇧P"
 
-[node name="ProjectSelect" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainerSmall/MarginContainer/VBoxContainer/HBoxContainer" unique_id=807141062 instance=ExtResource("5_xbl6g")]
+[node name="ProjectSelect" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainerSmall/MarginContainer/VBoxContainer/HBoxContainer" unique_id=807141062 instance=ExtResource("6")]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="StartStopSession" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainerSmall/MarginContainer/VBoxContainer/HBoxContainer" unique_id=125174923 instance=ExtResource("7_kfoae")]
-custom_minimum_size = Vector2(192, 60)
+[node name="StartStopSession" parent="MarginContainer/HBoxContainer/Columb1/VBoxContainer/SessionControlsContainerSmall/MarginContainer/VBoxContainer/HBoxContainer" unique_id=125174923 instance=ExtResource("3")]
+custom_minimum_size = Vector2(184, 60)
 layout_mode = 2
 size_flags_horizontal = 3
 color = "Purple"
@@ -293,7 +295,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="SessionColumb" parent="MarginContainer/HBoxContainer/Columb2/VBoxContainer" unique_id=1560771503 instance=ExtResource("9_0x2a1")]
+[node name="SessionColumb" parent="MarginContainer/HBoxContainer/Columb2/VBoxContainer" unique_id=1560771503 instance=ExtResource("10")]
 unique_name_in_owner = true
 layout_mode = 2
 
@@ -307,7 +309,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="ProjectColumb" parent="MarginContainer/HBoxContainer/Columb3/VBoxContainer" unique_id=831502943 instance=ExtResource("10_kfoae")]
+[node name="ProjectColumb" parent="MarginContainer/HBoxContainer/Columb3/VBoxContainer" unique_id=831502943 instance=ExtResource("11")]
 unique_name_in_owner = true
 layout_mode = 2
 

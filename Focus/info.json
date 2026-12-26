@@ -1,8 +1,9 @@
 {
 	"name":"Focus",
 	"author":"Rosepen Studios",
-	"version":"0.1",
+	"version":"0.3",
 	"target_api_version":"1.0",
-	"plugin_id":"com.rosepen.focus2",
-	"description":"Track your time spent working and seperate it into projects, for maximum organisation"
+	"plugin_id":"com.rosepen.focus",
+	"description":"Track your time spent working and separate it into projects, no second wasted!",
+	"repo":"https://api.github.com/repos/Rosepen-Studios/Focus"
 }
