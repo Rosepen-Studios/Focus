@@ -1,5 +1,6 @@
 <div align="center">
-<img width="596" height="181" alt="Focus Banner" src="https://github.com/user-attachments/assets/e4fad01f-09d7-4d84-a2d9-12a8f0c6d1c2" />
+<img width="596" height="181" alt="Focus Banner" src="https://github.com/user-attachments/assets/f29f1785-a93e-4297-82df-07988eb565b0" />
+
 
 </div>
 
